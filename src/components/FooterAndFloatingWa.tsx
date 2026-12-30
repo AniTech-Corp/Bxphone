@@ -68,18 +68,14 @@ export const FooterAndFloatingWa: React.FC = () => {
     <>
       {/* Deep Espresso Luxury Footer — Preserves Aurelia Palette */}
       <footer className="relative border-t border-[#4A3B31] bg-[#211914] pb-24 pt-16 text-[#FAF7F2] sm:pb-14">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#E6C99E]/40 to-transparent"
-        />
         <div className="mj-container">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Brand & Description */}
             <div className="lg:col-span-4">
               <Link href="/" className="inline-flex min-h-[44px] items-center gap-2.5">
                 <BexPhoneLogo className="h-9 w-9 shrink-0" />
-                <span className="text-2xl font-bold tracking-tight text-[#FAF7F2]">
-                  bex<span className="font-editorial text-[28px] font-semibold italic text-[#E6C99E]">phone</span>
+                <span className="text-2xl font-semibold tracking-tight text-[#FAF7F2]">
+                  bex<span className="text-[#E6C99E]">phone</span>
                 </span>
               </Link>
               <p className="mt-3.5 max-w-sm text-sm font-light leading-relaxed text-[#DFD2C2]">
@@ -264,7 +260,7 @@ export const FooterAndFloatingWa: React.FC = () => {
         rel="noopener noreferrer"
         aria-label={`Chat WhatsApp ${STORE_NAME}`}
         title={`Chat WhatsApp ${STORE_NAME}`}
-        className="fixed bottom-5 right-5 z-40 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#8E6E46] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#745835]"
+        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#8E6E46] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#745835]"
       >
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
       </a>

@@ -5,6 +5,7 @@ import {
   normalizeIndonesianPhone,
   type JarvisLeadPayload,
 } from '@/lib/jarvis-client'
+import { appendLead } from '@/lib/admin-store'
 
 export const runtime = 'nodejs'
 
@@ -17,6 +18,14 @@ function sanitizePositiveInt(value: unknown, fallback: number, maxVal: number): 
   const parsed = Number(value)
   if (!Number.isFinite(parsed) || parsed < 0) return fallback
   return Math.min(Math.round(parsed), maxVal)
+}
+
+async function safeRecordLead(params: Parameters<typeof appendLead>[0]): Promise<void> {
+  try {
+    await appendLead(params)
+  } catch {
+    // Penyimpanan lokal bersifat opsional agar tidak pernah menghambat respon WA pelanggan.
+  }
 }
 
 export async function POST(request: Request) {
@@ -41,13 +50,40 @@ export async function POST(request: Request) {
   const totalAmount = sanitizePositiveInt(body.totalAmount, unitPrice * quantity, 5_000_000_000)
   const isUrgent = Boolean(body.isUrgent)
   const notes = sanitizeText(body.notes, 400) || '-'
+  const submittedAt = new Date().toISOString()
 
   const escalation = evaluateOrderEscalation({ totalAmount, quantity, isUrgent })
+
+  const replyText = encodeURIComponent(
+    `Halo Kak ${customerName}, terima kasih sudah menghubungi BexPhone terkait ${quantity}x ${itemTitle}. Ada yang bisa kami bantu proses sekarang?`,
+  )
+  const replyWaUrl = normalizedPhone ? `https://wa.me/${normalizedPhone}?text=${replyText}` : ''
 
   const webhookUrl = (process.env.JARVIS_WEBHOOK_URL ?? '').trim()
   const webhookSecret = (process.env.JARVIS_WEBHOOK_SECRET ?? '').trim()
 
   if (!webhookUrl || !webhookSecret) {
+    await safeRecordLead({
+      leadType,
+      status: 'baru',
+      customerName,
+      customerPhone: normalizedPhone || rawPhone || '-',
+      itemTitle,
+      itemCode,
+      quantity,
+      unitPrice,
+      totalAmount,
+      isUrgent,
+      escalated: escalation.escalated,
+      escalationReasons: escalation.reasons,
+      notes,
+      adminNotes: '',
+      replyWaUrl,
+      webhookState: 'unconfigured',
+      webhookDetail: 'Env webhook Jarvis belum diatur di server',
+      submittedAt,
+    })
+
     return NextResponse.json(
       {
         ok: false,
@@ -58,11 +94,6 @@ export async function POST(request: Request) {
       { status: 503 },
     )
   }
-
-  const replyText = encodeURIComponent(
-    `Halo Kak ${customerName}, terima kasih sudah menghubungi BexPhone terkait ${quantity}x ${itemTitle}. Ada yang bisa kami bantu proses sekarang?`,
-  )
-  const replyWaUrl = normalizedPhone ? `https://wa.me/${normalizedPhone}?text=${replyText}` : '-'
 
   const webhookPayload = {
     event_type: escalation.escalated ? 'bexphone.urgent_lead' : `bexphone.${leadType}`,
@@ -77,8 +108,8 @@ export async function POST(request: Request) {
     total_amount: totalAmount,
     is_urgent: isUrgent,
     notes,
-    reply_wa_url: replyWaUrl,
-    submitted_at: new Date().toISOString(),
+    reply_wa_url: replyWaUrl || '-',
+    submitted_at: submittedAt,
   }
 
   const rawJson = JSON.stringify(webhookPayload)
@@ -103,6 +134,27 @@ export async function POST(request: Request) {
 
     if (!upstream.ok) {
       const errText = await upstream.text().catch(() => '')
+      await safeRecordLead({
+        leadType,
+        status: 'baru',
+        customerName,
+        customerPhone: normalizedPhone || rawPhone || '-',
+        itemTitle,
+        itemCode,
+        quantity,
+        unitPrice,
+        totalAmount,
+        isUrgent,
+        escalated: escalation.escalated,
+        escalationReasons: escalation.reasons,
+        notes,
+        adminNotes: '',
+        replyWaUrl,
+        webhookState: 'failed',
+        webhookDetail: `HTTP ${upstream.status}${errText ? `: ${errText.slice(0, 80)}` : ''}`,
+        submittedAt,
+      })
+
       return NextResponse.json(
         {
           ok: false,
@@ -116,13 +168,56 @@ export async function POST(request: Request) {
     }
 
     const upstreamData = (await upstream.json().catch(() => ({}))) as { status?: string }
+    const statusLabel = upstreamData.status ?? 'accepted'
+    await safeRecordLead({
+      leadType,
+      status: 'baru',
+      customerName,
+      customerPhone: normalizedPhone || rawPhone || '-',
+      itemTitle,
+      itemCode,
+      quantity,
+      unitPrice,
+      totalAmount,
+      isUrgent,
+      escalated: escalation.escalated,
+      escalationReasons: escalation.reasons,
+      notes,
+      adminNotes: '',
+      replyWaUrl,
+      webhookState: 'sent',
+      webhookDetail: `HTTP ${upstream.status} (${statusLabel})`,
+      submittedAt,
+    })
+
     return NextResponse.json({
       ok: true,
       escalated: escalation.escalated,
       reasons: escalation.reasons,
-      status: upstreamData.status ?? 'accepted',
+      status: statusLabel,
     })
   } catch {
+    await safeRecordLead({
+      leadType,
+      status: 'baru',
+      customerName,
+      customerPhone: normalizedPhone || rawPhone || '-',
+      itemTitle,
+      itemCode,
+      quantity,
+      unitPrice,
+      totalAmount,
+      isUrgent,
+      escalated: escalation.escalated,
+      escalationReasons: escalation.reasons,
+      notes,
+      adminNotes: '',
+      replyWaUrl,
+      webhookState: 'failed',
+      webhookDetail: 'Timeout / tidak dapat menghubungi VPS Jarvis',
+      submittedAt,
+    })
+
     return NextResponse.json(
       {
         ok: false,

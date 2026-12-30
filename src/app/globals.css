@@ -16,29 +16,39 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-display), "Cormorant Garamond", Georgia, serif;
-  --font-serif: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   overflow-x: clip;
   font-size: 16px;
+}
+
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 80px;
+  }
 }
 
 body {
   background-color: var(--bg-canvas);
   color: var(--color-dark);
-  font-family: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-editorial {
-  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 /* Subtle V0-inspired Warm Architectural Grid (masked gently behind Hero) */
@@ -49,14 +59,14 @@ body {
   background-size: 40px 40px;
 }
 
-/* Exact container: max-w-7xl (1280px) with lg:px-16 -> 1152px inner canvas */
+/* Fluid container: adapts cleanly from 320px phones to 1920px widescreens */
 .mj-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1360px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: clamp(0.875rem, 3vw, 1.5rem);
+  padding-right: clamp(0.875rem, 3vw, 1.5rem);
 }
 
 @media (min-width: 768px) {
@@ -66,10 +76,10 @@ body {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .mj-container {
-    padding-left: 4rem;
-    padding-right: 4rem;
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
   }
 }
 

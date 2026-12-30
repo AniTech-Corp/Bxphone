@@ -43,9 +43,15 @@ export const TradeInSection: React.FC = () => {
   const [isUrgent, setIsUrgent] = useState(false)
 
   useEffect(() => {
+    const qMode = searchParams.get('mode')
     const qDevice = searchParams.get('device')
     const qModel = searchParams.get('model')
     const qBrand = searchParams.get('brand')
+    if (qMode === 'trade-in') {
+      setIntent('Tukar Tambah Unit')
+    } else if (qMode === 'cash-out') {
+      setIntent('Jual Cepat (Cash/Transfer)')
+    }
     if (
       qDevice &&
       ['Smartphone / HP', 'MacBook / Laptop', 'iPad / Tablet', 'Smartwatch / AirPods'].includes(

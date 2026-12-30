@@ -1,20 +1,13 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
+import { JetBrains_Mono, Manrope } from 'next/font/google'
 import { STORE_NAME, STORE_TAGLINE } from '@/config/store'
+import { ShopProvider } from '@/components/ShopContext'
 import './globals.css'
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-manrope',
   display: 'swap',
 })
 
@@ -51,13 +44,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${cormorant.variable} ${jetbrainsMono.variable}`}
+      className={`${manrope.variable} ${jetbrainsMono.variable}`}
     >
       <body
         suppressHydrationWarning
         className="min-h-screen bg-[#FAF7F2] font-sans text-[16px] text-[#2C221B] antialiased selection:bg-[#8E6E46]/20 selection:text-[#2C221B]"
       >
-        {children}
+        <ShopProvider>{children}</ShopProvider>
       </body>
     </html>
   )

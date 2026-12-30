@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Clock, ExternalLink, MapPin, MessageCircle, X } from 'lucide-react'
 import { COD_LOCATIONS, type CodLocationPoint } from '@/data/locations'
 import { STORE_CONTACT, buildWhatsAppUrl } from '@/config/store'
-import { BexPhoneLogo } from './Navbar'
 import { RevealBlock, SpotlightSurface } from './MotionPrimitives'
 
 export const CodLocationsCarousel: React.FC = () => {
@@ -29,41 +28,34 @@ export const CodLocationsCarousel: React.FC = () => {
     <SpotlightSurface
       key={loc.id}
       variant="light"
-      className={`${widthClass} rounded-2xl border border-[#DFD3C3] bg-white p-5 shadow-[0_8px_24px_-16px_rgba(44,34,27,0.14)] transition-colors hover:border-[#8E6E46]`}
+      className={`${widthClass} rounded-2xl border border-[#E6DDD0] bg-[#FAF7F2]/60 p-6 transition-colors hover:border-[#B9A489]`}
     >
       <div className="flex h-full flex-col justify-between">
         <div>
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E6DACB] bg-[#FAF7F2]">
-              <BexPhoneLogo className="h-7 w-7" />
-            </div>
-            <div className="min-w-0">
-              <span className="font-mono text-[10px] font-medium tracking-wider text-[#725534] uppercase">
-                {loc.badge}
-              </span>
-              <h3 className="mt-0.5 text-base font-semibold leading-snug text-[#2C221B]">
-                {loc.name}
-              </h3>
-            </div>
-          </div>
+          <span className="text-[11px] font-medium tracking-[0.14em] text-[#725534] uppercase">
+            {loc.badge}
+          </span>
+          <h3 className="font-editorial mt-2 text-xl font-semibold leading-snug text-[#2C221B]">
+            {loc.name}
+          </h3>
 
-          <p className="mt-4 flex items-start gap-2 text-xs text-[#5A4C41] sm:text-sm">
+          <p className="mt-4 flex items-start gap-2 text-xs font-light text-[#5A4C41] sm:text-sm">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8E6E46]" aria-hidden="true" />
             <span className="line-clamp-2">{loc.area}</span>
           </p>
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#F0E8DC] pt-3 text-xs">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E6DDD0] pt-3.5 text-xs">
             <span className="font-medium text-[#725534]">{loc.etaLabel}</span>
             <span className="font-mono text-[11px] text-[#5E5044]">{loc.hours.split('·')[1]?.trim() ?? loc.hours}</span>
           </div>
         </div>
 
-        <div className="mt-4">
+        <div className="mt-5">
           <button
             type="button"
             onClick={() => setActiveLoc(loc)}
-            className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#DFD3C3] bg-[#FAF7F2] px-4 text-sm font-semibold text-[#2C221B] transition-colors hover:border-[#3A2E26] hover:bg-[#3A2E26] hover:text-[#FAF7F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#725534]"
+            className="inline-flex min-h-[42px] items-center text-sm font-medium text-[#2C221B] underline decoration-[#B9A489] underline-offset-[6px] transition-colors hover:text-[#725534] hover:decoration-[#725534]"
           >
-            Lihat Detail Lokasi
+            Lihat detail lokasi
           </button>
         </div>
       </div>
@@ -84,7 +76,7 @@ export const CodLocationsCarousel: React.FC = () => {
             </p>
             <h2
               id="lokasi-toko-heading"
-              className="font-editorial mt-2 text-3xl font-semibold leading-[1.06] text-[#2C221B] sm:text-4xl lg:text-[46px]"
+              className="font-editorial mt-2 text-[clamp(1.75rem,3vw,2.45rem)] font-semibold leading-[1.12] text-[#2C221B]"
             >
               Lokasi Toko &amp; Area Transaksi Terdekat
             </h2>
@@ -115,7 +107,7 @@ export const CodLocationsCarousel: React.FC = () => {
               type="button"
               onClick={() => scrollByCards(-1)}
               aria-label="Geser lokasi ke kiri"
-              className="mj-carousel-arrow absolute -left-5 top-1/2 z-20 hidden -translate-y-1/2 lg:inline-flex"
+              className="mj-carousel-arrow absolute left-2 top-1/2 z-20 hidden -translate-y-1/2 lg:inline-flex xl:-left-5"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -125,7 +117,7 @@ export const CodLocationsCarousel: React.FC = () => {
               className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
             >
               {COD_LOCATIONS.map((loc) =>
-                renderLocationCard(loc, 'w-[86%] shrink-0 snap-start sm:w-[62%] md:w-[46%] lg:w-[32%]'),
+                renderLocationCard(loc, 'w-[86%] shrink-0 snap-start sm:w-[60%] md:w-[46%] lg:w-[32%]'),
               )}
             </div>
 
@@ -133,7 +125,7 @@ export const CodLocationsCarousel: React.FC = () => {
               type="button"
               onClick={() => scrollByCards(1)}
               aria-label="Geser lokasi ke kanan"
-              className="mj-carousel-arrow absolute -right-5 top-1/2 z-20 hidden -translate-y-1/2 lg:inline-flex"
+              className="mj-carousel-arrow absolute right-2 top-1/2 z-20 hidden -translate-y-1/2 lg:inline-flex xl:-right-5"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -152,7 +144,7 @@ export const CodLocationsCarousel: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-t-3xl border border-[#DFD3C3] bg-[#FFFDF9] shadow-2xl sm:rounded-3xl"
+            className="max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-[#DFD3C3] bg-[#FFFDF9] pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:pb-0"
           >
             <div className="flex items-start justify-between gap-4 border-b border-[#EFE6DA] px-5 py-4 sm:px-6">
               <div>

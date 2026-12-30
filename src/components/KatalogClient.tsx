@@ -14,9 +14,13 @@ import {
   type UnitRegionStatus,
 } from '@/data/products'
 import { CatalogSection, UnitDetailModal } from '@/components/CatalogSection'
+import { QuickOrderModal } from '@/components/QuickOrderModal'
+import { useShop } from '@/components/ShopContext'
 
 export const KatalogClient: React.FC = () => {
   const searchParams = useSearchParams()
+  const { wishlist, toggleWishlist, addToCart } = useShop()
+
   const [searchQuery, setSearchQuery] = useState('')
   const [deviceType, setDeviceType] = useState<'Semua' | DeviceCategory>('Semua')
   const [brand, setBrand] = useState<'Semua' | PhoneBrand>('Semua')
@@ -24,7 +28,7 @@ export const KatalogClient: React.FC = () => {
   const [region, setRegion] = useState<'Semua' | UnitRegionStatus>('Semua')
   const [series, setSeries] = useState<'Semua' | PhoneSeriesCategory>('Semua')
   const [selectedUnit, setSelectedUnit] = useState<PhoneProduct | null>(null)
-  const [wishlist, setWishlist] = useState<string[]>([])
+  const [orderUnit, setOrderUnit] = useState<PhoneProduct | null>(null)
 
   useEffect(() => {
     const q = searchParams.get('q')
@@ -54,10 +58,6 @@ export const KatalogClient: React.FC = () => {
     )
   }, [searchParams])
 
-  const toggleWishlist = (id: string) => {
-    setWishlist((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
-  }
-
   return (
     <>
       <CatalogSection
@@ -75,10 +75,17 @@ export const KatalogClient: React.FC = () => {
         onRegionChange={setRegion}
         onSeriesChange={setSeries}
         onInspectUnit={setSelectedUnit}
+        onOrderUnit={setOrderUnit}
+        onAddToCart={addToCart}
         wishlist={wishlist}
         onToggleWishlist={toggleWishlist}
       />
-      <UnitDetailModal unit={selectedUnit} onClose={() => setSelectedUnit(null)} />
+      <UnitDetailModal
+        unit={selectedUnit}
+        onClose={() => setSelectedUnit(null)}
+        onAddToCart={addToCart}
+      />
+      <QuickOrderModal unit={orderUnit} onClose={() => setOrderUnit(null)} />
     </>
   )
 }
