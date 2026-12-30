@@ -260,7 +260,7 @@ export const FooterAndFloatingWa: React.FC = () => {
         rel="noopener noreferrer"
         aria-label={`Chat WhatsApp ${STORE_NAME}`}
         title={`Chat WhatsApp ${STORE_NAME}`}
-        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#8E6E46] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#745835]"
+        className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#8E6E46] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#745835] sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:right-[max(1.25rem,env(safe-area-inset-right))] sm:h-[52px] sm:w-[52px]"
       >
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
       </a>

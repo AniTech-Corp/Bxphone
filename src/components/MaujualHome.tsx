@@ -74,26 +74,26 @@ export const MaujualHome: React.FC = () => {
   return (
     <>
       {/* 1. Minimalist Editorial Hero */}
-      <section className="bg-[#FAF7F2] pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
+      <section className="bg-[#FAF7F2] pb-12 pt-7 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
         <div className="mj-container">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="min-w-0 lg:col-span-6">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#725534]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#725534]">
                 Bekasi &amp; Jabodetabek
               </p>
-              <h1 className="font-editorial mt-4 text-[clamp(2.25rem,4.6vw,3.55rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[#2C221B]">
+              <h1 className="font-editorial mt-3 text-[clamp(1.95rem,4.6vw,3.55rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#2C221B] sm:mt-4 sm:leading-[1.08]">
                 Jual gadget lama,{' '}
                 <span className="text-[#725534]">langsung cair</span> atau tukar tambah.
               </h1>
-              <p className="mt-5 max-w-md text-[15px] font-normal leading-[1.65] text-[#5A4C41] sm:text-base">
+              <p className="mt-3.5 max-w-md text-[14px] font-normal leading-[1.6] text-[#5A4C41] sm:mt-5 sm:text-base sm:leading-[1.65]">
                 Taksiran jujur dalam hitungan menit, transaksi tenang di basecamp Bekasi atau COD
                 di tempat kamu.
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-9 sm:gap-x-7">
                 <Link
                   href="/jual-hp"
-                  className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#2C221B] px-8 text-sm font-medium tracking-wide text-[#FAF7F2] transition-colors hover:bg-[#3A2E26]"
+                  className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-full bg-[#2C221B] px-6 text-sm font-medium tracking-wide text-[#FAF7F2] transition-colors hover:bg-[#3A2E26] min-[380px]:flex-none sm:min-h-[48px] sm:px-8"
                 >
                   Cek Harga Jual
                 </Link>
@@ -114,7 +114,7 @@ export const MaujualHome: React.FC = () => {
                   width={960}
                   height={640}
                   fetchPriority="high"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover sm:aspect-[4/3]"
                 />
               </div>
             </div>
@@ -129,20 +129,20 @@ export const MaujualHome: React.FC = () => {
         </h2>
         <div className="mj-container">
           <div className="grid grid-cols-1 divide-y divide-[#E6DDD0] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
-            <div className="flex flex-col justify-between py-12 lg:py-16 lg:pr-14">
+            <div className="flex flex-col justify-between py-9 sm:py-12 lg:py-16 lg:pr-14">
               <div className="max-w-md">
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#725534]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#725534]">
                   Cash Out
                 </p>
-                <h3 className="font-editorial mt-3 text-[clamp(1.65rem,2.6vw,2.15rem)] font-semibold leading-[1.14] text-[#2C221B]">
+                <h3 className="font-editorial mt-2.5 text-[clamp(1.5rem,2.6vw,2.15rem)] font-semibold leading-[1.15] text-[#2C221B] sm:mt-3">
                   Jual langsung, dana langsung masuk.
                 </h3>
-                <p className="mt-3.5 text-sm font-light leading-[1.7] text-[#5A4C41]">
+                <p className="mt-2.5 text-sm font-normal leading-[1.65] text-[#5A4C41] sm:mt-3.5">
                   Tidak perlu membeli unit baru. Kirim detail perangkat, cek terbuka bersama, dan
                   terima transfer begitu harga disepakati.
                 </p>
               </div>
-              <div className="mt-7">
+              <div className="mt-5 sm:mt-7">
                 <Link
                   href="/jual-hp"
                   className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2C221B] underline decoration-[#8E6E46] underline-offset-[6px] transition-colors hover:text-[#725534]"
@@ -152,20 +152,20 @@ export const MaujualHome: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between py-12 lg:py-16 lg:pl-14">
+            <div className="flex flex-col justify-between py-9 sm:py-12 lg:py-16 lg:pl-14">
               <div className="max-w-md">
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#725534]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#725534]">
                   Trade-In
                 </p>
-                <h3 className="font-editorial mt-3 text-[clamp(1.65rem,2.6vw,2.15rem)] font-semibold leading-[1.14] text-[#2C221B]">
+                <h3 className="font-editorial mt-2.5 text-[clamp(1.5rem,2.6vw,2.15rem)] font-semibold leading-[1.15] text-[#2C221B] sm:mt-3">
                   Tukar tambah ke unit pilihan kamu.
                 </h3>
-                <p className="mt-3.5 text-sm font-light leading-[1.7] text-[#5A4C41]">
+                <p className="mt-2.5 text-sm font-normal leading-[1.65] text-[#5A4C41] sm:mt-3.5">
                   Jadikan harga gadget lama sebagai potongan langsung untuk unit ready di{' '}
                   {STORE_NAME}. Migrasi data dibantu di tempat.
                 </p>
               </div>
-              <div className="mt-7">
+              <div className="mt-5 sm:mt-7">
                 <Link
                   href="/jual-hp?mode=trade-in"
                   className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2C221B] underline decoration-[#8E6E46] underline-offset-[6px] transition-colors hover:text-[#725534]"
@@ -182,20 +182,20 @@ export const MaujualHome: React.FC = () => {
       <section
         id="cara-kerja"
         aria-labelledby="how-heading"
-        className="scroll-mt-24 bg-[#FAF7F2] py-20 sm:py-24 lg:py-28"
+        className="scroll-mt-20 bg-[#FAF7F2] py-12 sm:py-24 lg:py-28"
       >
-        <div className="mj-container grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="mj-container grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#725534]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#725534]">
               Alur Transaksi
             </p>
             <h2
               id="how-heading"
-              className="font-editorial mt-3 text-[clamp(1.75rem,2.8vw,2.35rem)] font-semibold leading-[1.14] text-[#2C221B]"
+              className="font-editorial mt-2.5 text-[clamp(1.6rem,2.8vw,2.35rem)] font-semibold leading-[1.14] text-[#2C221B] sm:mt-3"
             >
               Tiga langkah sederhana dari rumah.
             </h2>
-            <p className="mt-4 max-w-xs text-sm font-light leading-[1.7] text-[#5A4C41]">
+            <p className="mt-3 max-w-xs text-sm font-normal leading-[1.65] text-[#5A4C41] sm:mt-4">
               Tanpa antre dan tanpa tebak harga. Setiap tahap dilakukan terbuka bersama tim kami.
             </p>
           </div>
@@ -204,16 +204,16 @@ export const MaujualHome: React.FC = () => {
             {PROCESS_ROWS.map((row) => (
               <li
                 key={row.num}
-                className="grid grid-cols-1 gap-2 py-8 sm:grid-cols-[64px_1fr] sm:items-baseline sm:gap-8 sm:py-9"
+                className="flex items-start gap-4 py-6 sm:grid sm:grid-cols-[64px_1fr] sm:items-baseline sm:gap-8 sm:py-9"
               >
-                <span className="font-mono text-xs tracking-widest text-[#725534] tabular-nums">
+                <span className="shrink-0 pt-0.5 font-mono text-xs font-medium tracking-widest text-[#725534] tabular-nums sm:pt-0">
                   {row.num}
                 </span>
-                <div>
-                  <h3 className="text-lg font-semibold text-[#2C221B] sm:text-[18px]">
+                <div className="min-w-0">
+                  <h3 className="text-[16px] font-semibold text-[#2C221B] sm:text-[18px]">
                     {row.title}
                   </h3>
-                  <p className="mt-2 max-w-lg text-sm font-light leading-[1.7] text-[#5A4C41]">
+                  <p className="mt-1.5 max-w-lg text-sm font-normal leading-[1.65] text-[#5A4C41] sm:mt-2">
                     {row.desc}
                   </p>
                 </div>
@@ -224,29 +224,29 @@ export const MaujualHome: React.FC = () => {
       </section>
 
       {/* 4. Quiet Borderless Brand Wall */}
-      <section aria-labelledby="brands-heading" className="border-t border-[#E6DDD0] bg-[#FFFDF9] py-16 sm:py-20">
+      <section aria-labelledby="brands-heading" className="border-t border-[#E6DDD0] bg-[#FFFDF9] py-12 sm:py-20">
         <div className="mj-container">
-          <div className="flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end">
+          <div className="flex items-end justify-between gap-3">
             <p
               id="brands-heading"
-              className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#625448]"
+              className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#625448]"
             >
-              Merek yang diterima &amp; dijual
+              Merek yang diterima
             </p>
             <Link
               href="/jual-hp"
-              className="text-xs font-medium text-[#725534] underline decoration-[#C9B49A] underline-offset-[5px] hover:text-[#2C221B]"
+              className="shrink-0 text-xs font-medium text-[#725534] underline decoration-[#C9B49A] underline-offset-[5px] hover:text-[#2C221B]"
             >
               Merek lainnya
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-3 gap-x-8 gap-y-9 sm:grid-cols-4 lg:grid-cols-6">
+          <div className="mt-7 grid grid-cols-3 gap-x-5 gap-y-6 sm:mt-10 sm:grid-cols-4 sm:gap-x-8 sm:gap-y-9 lg:grid-cols-6">
             {ACCEPTED_BRANDS.map((brand) => (
               <Link
                 key={brand.name}
                 href={`/jual-hp?brand=${encodeURIComponent(brand.name)}`}
-                className="flex min-h-[40px] items-center justify-center opacity-55 transition-opacity hover:opacity-100"
+                className="flex min-h-[40px] items-center justify-center opacity-60 transition-opacity hover:opacity-100"
               >
                 <img
                   src={brand.logo}
@@ -254,7 +254,7 @@ export const MaujualHome: React.FC = () => {
                   width={88}
                   height={28}
                   loading="lazy"
-                  className="h-5 w-auto max-w-[88px] object-contain sm:h-6"
+                  className="h-[18px] w-auto max-w-[78px] object-contain sm:h-6 sm:max-w-[88px]"
                 />
               </Link>
             ))}
@@ -262,30 +262,30 @@ export const MaujualHome: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. Minimal Gallery Unit Showcase */}
-      <section aria-labelledby="store-heading" className="border-t border-[#E6DDD0] bg-[#FAF7F2] py-20 sm:py-24">
+      {/* 5. Minimal Gallery Unit Showcase (Clean 2-col on Phones) */}
+      <section aria-labelledby="store-heading" className="border-t border-[#E6DDD0] bg-[#FAF7F2] py-12 sm:py-24">
         <div className="mj-container">
-          <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#725534]">
+          <div className="flex items-end justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#725534]">
                 BexPhone Store
               </p>
               <h2
                 id="store-heading"
-                className="font-editorial mt-2 text-[clamp(1.75rem,2.8vw,2.35rem)] font-semibold leading-[1.14] text-[#2C221B]"
+                className="font-editorial mt-1.5 text-[clamp(1.5rem,2.8vw,2.35rem)] font-semibold leading-[1.14] text-[#2C221B] sm:mt-2"
               >
                 Unit ready pilihan
               </h2>
             </div>
             <Link
               href="/katalog"
-              className="text-sm font-medium text-[#2C221B] underline decoration-[#B9A489] underline-offset-[6px] transition-colors hover:text-[#725534]"
+              className="shrink-0 text-xs font-medium text-[#2C221B] underline decoration-[#B9A489] underline-offset-[5px] transition-colors hover:text-[#725534] sm:text-sm sm:underline-offset-[6px]"
             >
-              Lihat semua katalog
+              Semua unit
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-x-5 gap-y-8 min-[480px]:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-7 sm:mt-10 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
             {readyUnits.map((product) => (
               <UnitCard
                 key={product.id}
@@ -301,8 +301,8 @@ export const MaujualHome: React.FC = () => {
       </section>
 
       {/* 6. Quiet Dark Espresso Editorial Split */}
-      <section aria-labelledby="why-heading" className="bg-[#211914] py-20 text-[#FAF7F2] sm:py-24 lg:py-28">
-        <div className="mj-container grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <section aria-labelledby="why-heading" className="bg-[#211914] py-12 text-[#FAF7F2] sm:py-24 lg:py-28">
+        <div className="mj-container grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="overflow-hidden rounded-2xl bg-[#2C221B] lg:col-span-5">
             <img
               src="/images/why-us-editorial.jpg"
@@ -310,31 +310,31 @@ export const MaujualHome: React.FC = () => {
               width={640}
               height={760}
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+              className="aspect-[16/10] w-full object-cover sm:aspect-[4/3] lg:aspect-[4/5]"
             />
           </div>
 
           <div className="lg:col-span-7">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#E6C99E]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#E6C99E]">
               Standar Layanan
             </p>
             <h2
               id="why-heading"
-              className="font-editorial mt-3 text-[clamp(1.8rem,3.1vw,2.55rem)] font-semibold leading-[1.12] text-[#FAF7F2]"
+              className="font-editorial mt-2.5 text-[clamp(1.6rem,3.1vw,2.55rem)] font-semibold leading-[1.12] text-[#FAF7F2] sm:mt-3"
             >
               Dirancang agar jual, tukar, dan servis terasa tenang.
             </h2>
 
-            <dl className="mt-10 divide-y divide-white/12 border-y border-white/12">
+            <dl className="mt-7 divide-y divide-white/12 border-y border-white/12 sm:mt-10">
               {COMMITMENTS.map((item) => (
                 <div
                   key={item.title}
-                  className="grid grid-cols-1 gap-1.5 py-6 sm:grid-cols-12 sm:gap-6"
+                  className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-6 sm:py-6"
                 >
                   <dt className="text-sm font-medium text-[#FAF7F2] sm:col-span-5 sm:text-[15px]">
                     {item.title}
                   </dt>
-                  <dd className="text-sm font-light leading-[1.7] text-[#DFD2C2] sm:col-span-7">
+                  <dd className="text-[13px] font-normal leading-[1.6] text-[#DFD2C2] sm:col-span-7 sm:text-sm sm:leading-[1.7]">
                     {item.desc}
                   </dd>
                 </div>

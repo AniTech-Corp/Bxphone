@@ -96,24 +96,24 @@ export const ServiceBookingSection: React.FC = () => {
   }
 
   return (
-    <section id="servis" className="bg-[#FAF7F2] pb-24 pt-12 sm:pt-16">
+    <section id="servis" className="bg-[#FAF7F2] pb-16 pt-8 sm:pb-24 sm:pt-16">
       <div className="mj-container">
         {/* Clean Editorial Page Heading */}
-        <div className="max-w-2xl pb-10 sm:pb-12">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#725534]">
+        <div className="max-w-2xl pb-8 sm:pb-12">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#725534]">
             Servis &amp; Home Service
           </p>
-          <h1 className="font-editorial mt-2.5 text-[clamp(2.1rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#2C221B]">
+          <h1 className="font-editorial mt-2 text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#2C221B] sm:mt-2.5">
             Cek tarif &amp; booking servis.
           </h1>
-          <p className="mt-3.5 max-w-lg text-[15px] leading-[1.65] text-[#5A4C41]">
+          <p className="mt-3 max-w-lg text-[14px] leading-[1.6] text-[#5A4C41] sm:mt-3.5 sm:text-[15px] sm:leading-[1.65]">
             Pengerjaan langsung di depan mata area Bekasi &amp; Jabodetabek, lengkap dengan video
             cek awal dan garansi tertulis.
           </p>
         </div>
 
         {/* Open 2-Column Editorial Split (No Box Soup) */}
-        <div className="grid grid-cols-1 gap-12 border-t border-[#E2D8CA] pt-10 lg:grid-cols-12 lg:gap-0 lg:pt-12">
+        <div className="grid grid-cols-1 gap-10 border-t border-[#E2D8CA] pt-8 lg:grid-cols-12 lg:gap-0 lg:pt-12">
           {/* Left: Estimator & Service List */}
           <div className="lg:col-span-6 lg:pr-12 xl:pr-16">
             <h2 className="text-sm font-semibold text-[#2C221B]">
@@ -223,7 +223,7 @@ export const ServiceBookingSection: React.FC = () => {
                       </div>
 
                       <p
-                        className={`shrink-0 text-right text-xs font-semibold tabular-nums sm:text-sm ${
+                        className={`shrink-0 whitespace-nowrap text-right text-xs font-semibold tabular-nums sm:text-sm ${
                           active ? 'text-[#2C221B]' : 'text-[#5A4C41]'
                         }`}
                       >

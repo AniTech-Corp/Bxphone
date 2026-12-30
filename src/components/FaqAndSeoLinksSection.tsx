@@ -42,7 +42,7 @@ export const FaqAndSeoLinksSection: React.FC = () => {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="scroll-mt-24 border-t border-[#E5D9CA] bg-[#FAF7F2] py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-20 border-t border-[#E5D9CA] bg-[#FAF7F2] py-12 sm:py-20 lg:py-24"
     >
       <div className="mj-container">
         <div className="mx-auto max-w-3xl">
@@ -97,7 +97,7 @@ export const FaqAndSeoLinksSection: React.FC = () => {
                         transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-5 pr-10 text-sm leading-relaxed text-[#5A4C41]">
+                        <p className="pb-5 pr-2 text-sm leading-relaxed text-[#5A4C41] sm:pr-10">
                           {item.a}
                         </p>
                       </motion.div>

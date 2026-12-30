@@ -161,19 +161,19 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   }, [deviceType, brand, condition, region, series, priceRange, sortBy, activeQuery])
 
   return (
-    <section id="stok-hp" className="bg-[#FAF7F2] pb-24 pt-12 sm:pt-16">
+    <section id="stok-hp" className="bg-[#FAF7F2] pb-16 pt-8 sm:pb-24 sm:pt-16">
       <div className="mj-container">
         {/* Editorial Minimal Header */}
-        <div className="flex flex-col items-start justify-between gap-4 pb-8 md:flex-row md:items-end">
+        <div className="flex flex-col items-start justify-between gap-2.5 pb-6 sm:gap-4 sm:pb-8 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#725534]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#725534]">
               Etalase Beli
             </p>
-            <h1 className="font-editorial mt-2.5 text-[clamp(2.1rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#2C221B]">
+            <h1 className="font-editorial mt-2 text-[clamp(1.85rem,4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#2C221B] sm:mt-2.5">
               Unit ready pilihan.
             </h1>
           </div>
-          <div className="flex items-center gap-6 text-xs text-[#625448] sm:text-sm">
+          <div className="flex items-center gap-5 text-xs text-[#625448] sm:gap-6 sm:text-sm">
             <span className="tabular-nums">
               {filtered.length} dari {PHONE_PRODUCTS.length} unit
             </span>
@@ -446,7 +446,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             </div>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-x-5 gap-y-10 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-7 grid grid-cols-2 gap-x-3.5 gap-y-7 sm:mt-10 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
             {filtered.map((unit) => (
               <UnitCard
                 key={unit.id}
@@ -533,10 +533,10 @@ export const UnitDetailModal: React.FC<UnitDetailModalProps> = ({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 gap-8 p-6 sm:p-8 md:grid-cols-12">
+            <div className="grid grid-cols-1 gap-6 p-4 sm:gap-8 sm:p-8 md:grid-cols-12">
               {/* Photo Stage */}
               <div className="md:col-span-5">
-                <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#F4ECE1] p-6">
+                <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-[#F4ECE1] p-4 sm:aspect-square sm:p-6">
                   {displayImage ? (
                     <img
                       src={displayImage}

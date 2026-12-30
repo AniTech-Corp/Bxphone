@@ -66,10 +66,10 @@ export const CodLocationsCarousel: React.FC = () => {
     <section
       id="lokasi-toko"
       aria-labelledby="lokasi-toko-heading"
-      className="scroll-mt-20 bg-[#FFFDF9] py-14 md:py-20"
+      className="scroll-mt-20 bg-[#FFFDF9] py-12 md:py-20"
     >
       <div className="mj-container">
-        <RevealBlock className="mb-9 flex flex-col gap-4 md:mb-11 md:flex-row md:items-end md:justify-between">
+        <RevealBlock className="mb-7 flex flex-col gap-3.5 md:mb-11 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-medium tracking-[0.16em] text-[#725534] uppercase">
               Lokasi Toko &amp; Mitra COD
@@ -117,7 +117,7 @@ export const CodLocationsCarousel: React.FC = () => {
               className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
             >
               {COD_LOCATIONS.map((loc) =>
-                renderLocationCard(loc, 'w-[86%] shrink-0 snap-start sm:w-[60%] md:w-[46%] lg:w-[32%]'),
+                renderLocationCard(loc, 'w-[82%] shrink-0 snap-start sm:w-[60%] md:w-[46%] lg:w-[32%]'),
               )}
             </div>
 
