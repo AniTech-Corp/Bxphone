@@ -125,7 +125,12 @@ export const FooterAndFloatingWa: React.FC = () => {
                 </li>
                 <li>
                   <Link href="/jual-hp" className="inline-flex min-h-[40px] items-center hover:text-[#E6C99E]">
-                    Jual &amp; Tukar Tambah
+                    Jual Langsung (Cash Out)
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tukar-tambah" className="inline-flex min-h-[40px] items-center hover:text-[#E6C99E]">
+                    Tukar Tambah Online
                   </Link>
                 </li>
                 <li>

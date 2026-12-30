@@ -98,7 +98,7 @@ export const MaujualHome: React.FC = () => {
                   Cek Harga Jual
                 </Link>
                 <Link
-                  href="/jual-hp?mode=trade-in"
+                  href="/tukar-tambah"
                   className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2C221B] underline decoration-[#B9A489] underline-offset-[6px] transition-colors hover:text-[#725534] hover:decoration-[#725534]"
                 >
                   Tukar Tambah
@@ -167,7 +167,7 @@ export const MaujualHome: React.FC = () => {
               </div>
               <div className="mt-5 sm:mt-7">
                 <Link
-                  href="/jual-hp?mode=trade-in"
+                  href="/tukar-tambah"
                   className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#2C221B] underline decoration-[#8E6E46] underline-offset-[6px] transition-colors hover:text-[#725534]"
                 >
                   Mulai tukar tambah

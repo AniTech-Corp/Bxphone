@@ -8,7 +8,7 @@ import { DEVICE_CATEGORIES } from '@/data/products'
 import { useShop } from './ShopContext'
 
 const PRIMARY_LINKS = [
-  { href: '/jual-hp?mode=trade-in', label: 'Tukar Tambah' },
+  { href: '/tukar-tambah', label: 'Tukar Tambah' },
   { href: '/katalog', label: 'Beli Unit' },
   { href: '/servis', label: 'Servis' },
   { href: '/#lokasi-toko', label: 'Lokasi' },
